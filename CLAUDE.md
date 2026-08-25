@@ -7,7 +7,7 @@ pure-luck double-secret).
 
 TypeScript + Vite, no framework. `src/pet/` is game logic and state, `src/render/`
 draws sprites/scenes to canvas, `src/ui/` handles menus/audio/notifications.
-Tests are Vitest, colocated as `*.test.ts`.
+Tests are Vitest, colocated as `*.test.ts`. Keep the suite small: one test per important flow in `src/pet/`, none for devtools, audio, rendering, or cosmetic date logic. Don't add edge-case tests; a small bug is cheaper than a big suite.
 
 `npm run dev` / `npm test` / `npm run build`.
 
@@ -23,8 +23,6 @@ features disappear otherwise. Unit tests can't catch visual regressions here:
 for large rendering changes, verify with the `verify-heavy` skill (headless
 browser screenshots) before calling them done.
 
-This project merges straight to `main` — no feature branches or PRs.
-
 ## No live data migrations
 
 Don't add backward-compat handling for old `PetState` shapes (e.g. `field ??
@@ -32,7 +30,3 @@ default` patterns in `persistence.ts` for newly-added fields). Export/import
 is the only persistence boundary and is treated as atomic — there are no
 in-flight saves on an old schema to upgrade. When adding a field, just add it
 to the type and to `createPet`; skip the migration shim.
-
-Always commit and push after completing a piece of work, without asking for confirmation first.
-Always `git pull` before pushing, in case downstream changes have landed —
-this is still single-threaded on `main`, just cheap insurance.

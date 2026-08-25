@@ -47,7 +47,7 @@ after the first visit.
 
 ## Layout
 
-- `src/pet/` — pure, DOM-free game logic (unit-tested): `state.ts` (engine),
+- `src/pet/` — pure, DOM-free game logic (lightly unit-tested): `state.ts` (engine),
   `evolution.ts`, `roster.ts`, `dialogue.ts`, `games.ts`, `persistence.ts`,
   `names.ts`.
 - `src/render/` — pixel-art renderer: `sprites.ts` (creature art),
