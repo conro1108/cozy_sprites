@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
 import { describeCondition, isDying, pickLine, speakChance } from "./dialogue";
 import type { Category } from "./dialogue";
 import { createPet } from "./state";
