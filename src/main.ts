@@ -1,3 +1,6 @@
+// App entry + game loop glue: boots screens (hatch/game/memorial), runs the 3s tick,
+// wires pet gestures and MenuCtx callbacks, and routes every action through commit().
+
 import "./style.css";
 import {
   MAX_HEARTS,

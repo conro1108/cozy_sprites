@@ -11,6 +11,35 @@ Tests are Vitest, colocated as `*.test.ts`. Keep the suite small: one test per i
 
 `npm run dev` / `npm test` / `npm run build`.
 
+## Map — where to look
+
+Every file opens with a header comment saying what it owns; read that before
+grepping. Big data tables live apart from the logic that uses them.
+
+| Want to change… | File |
+|---|---|
+| Stat decay, sleep, illness, death, feed/play/clean/discipline/pat/tap | `pet/state.ts` |
+| Which adult form a pet becomes | `pet/evolution.ts` |
+| Types, stages, illness defs | `pet/types.ts`; foods & forms in `pet/roster.ts` |
+| What the pet says (selection logic) | `pet/dialogue.ts`; line banks in `pet/data/dialogue-{stages,adults,flavor}.ts` |
+| Mini-game rules (pure, rng-injected) | `pet/games.ts`; Would-You-Rather prompts in `pet/data/would-you.ts` |
+| Save/load/export | `pet/persistence.ts` |
+| History screen data, memories, notification predictor | `pet/history.ts`, `pet/memories.ts`, `pet/schedule.ts` |
+| Creature animation, wander, acts (fetch/rps/hide…), sprite quantization | `render/scene.ts` (`Scene` class) |
+| Static backdrop/prop drawing (fence, stump, sky, flowers, poop, …) | `render/scenery.ts`; palettes & hill/sky tables in `render/environment.ts` |
+| Pet pixel art per stage/form | `render/sprites.ts`; UI icons `render/icons.ts`; farm props `render/props.ts` |
+| Game loop, tick, gestures, boot, wiring actions → state | `main.ts` |
+| Overlay shell, `MenuCtx`, shared panel helpers | `ui/panel.ts` |
+| Food/Care/Status/Help/Backup/History screens | `ui/menus.ts` |
+| Play menu + the six game panels | `ui/games-ui.ts` |
+| Collection / farm pasture | `ui/collection.ts` |
+| Dev tools panel | `ui/devtools-ui.ts`; the levers it pulls in `pet/devtools.ts` |
+| Sound, notifications, season/weather/festival | `ui/audio.ts`, `ui/notifications.ts`, `ui/{season,weather,festival}.ts` |
+| Styling | `style.css` |
+
+`SPEC.md` is the plain-language description of current behavior; `AREAS.md`
+is unbuilt design notes.
+
 ## Sprite rendering — hard rule
 
 Never draw sprite art with non-integer `ctx.scale()`/`ctx.rotate()` — on the
