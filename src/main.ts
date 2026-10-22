@@ -2,6 +2,7 @@
 // wires pet gestures and MenuCtx callbacks, and routes every action through commit().
 
 import "./style.css";
+import { Capacitor } from "@capacitor/core";
 import {
   MAX_HEARTS,
   applyElapsedDecay,
@@ -1327,8 +1328,13 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-// Register the offline service worker in production builds only.
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+// Register the offline service worker in production web builds only — the
+// native app ships its assets in the bundle and has nothing to cache.
+if (
+  import.meta.env.PROD &&
+  !Capacitor.isNativePlatform() &&
+  "serviceWorker" in navigator
+) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
