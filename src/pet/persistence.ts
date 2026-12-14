@@ -13,7 +13,7 @@ const DEVICE_KEY = "cozy-sprites-device";
 // farm wipe must not erase them — this snapshot survives that wipe.
 const DISCOVERED_KEY = "cozy-sprites-discovered";
 // Bumped for the diagnostics overhaul (new DiagKind coverage, uncapped-ish
-// retention, causeOfDeath fix). No back-compat needed — see CLAUDE.md.
+// retention, causeOfDeath fix). No back-compat needed — see AGENTS.md.
 // Exported for tests that need to construct a well-formed backup blob.
 export const SAVE_VERSION = 2;
 

@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Cozy Sprites is a mobile-first pixel-art virtual pet (Tamagotchi-style). Raise
 an egg through baby → child → teen → adult; care choices steer which of ten
