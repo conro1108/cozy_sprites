@@ -8,7 +8,7 @@ what you feed it, which games you play, how you discipline it, whether you let
 it sleep — quietly steers which of ten adult personalities it becomes. You're
 not told the formula; you learn it by playing.
 
-**Play it: [cozy-sprites.vercel.app](https://cozy-sprites.connorrowe.dev)** — add it
+**Play it: [cozy-sprites.connorrowe.dev](https://cozy-sprites.connorrowe.dev)** — add it
 to your home screen and it behaves like an app (PWA, works offline).
 
 | | | |
